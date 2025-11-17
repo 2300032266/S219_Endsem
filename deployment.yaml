@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hospital-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hospital-frontend
+  template:
+    metadata:
+      labels:
+        app: hospital-frontend
+    spec:
+      containers:
+      - name: hospital-frontend
+        image: hospital-frontend:latest
+        ports:
+        - containerPort: 80
